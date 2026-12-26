@@ -3,15 +3,22 @@
 window.Snd = (() => {
   let ac, out, mus, on = true, mood = null, timer, step = 0, next = 0;
   const f = n => 440 * 2 ** ((n - 69) / 12);
-  // iPhone ตัดเสียงของเกมทุกครั้งที่พับจอ ล็อกจอ หรือมีสายเข้า และบางครั้งบอกว่าเล่นอยู่ทั้งที่เงียบ
-  // กลับมาแล้วจึงลองปลุกก่อน ถ้าไม่ตื่นจะสร้างระบบเสียงใหม่ตอนแตะจอครั้งแรก (iPhone ยอมให้เริ่มเสียงเฉพาะตอนแตะ)
-  const APPLE = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1; let stuck = false, probe = 0;
-  const make = () => { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; try { ac = new C(); out = ac.createGain(); out.gain.value = on ? .8 : 0; out.connect(ac.destination); mus = ac.createGain(); mus.gain.value = .32; mus.connect(out); const a = ac; ac.onstatechange = () => { if (a === ac && !document.hidden && a.state !== 'running') check(); }; if (mood) start(true); } catch { ac = null; } };
-  const check = () => { clearTimeout(probe); const a = ac, t = a.currentTime; probe = setTimeout(() => { if (a === ac && !document.hidden && (a.state !== 'running' || a.currentTime === t)) stuck = true; }, 500); };
-  const resume = () => { try { ac.resume()?.catch?.(() => {}); } catch { /* รอแตะจอ */ } };
-  const renew = () => { const old = ac; vstop(); vsrc = null; an = null; stuck = false; clearTimeout(probe); ac = null; make(); if (!ac) { ac = old; return; } try { old.onstatechange = null; old.close()?.catch?.(() => {}); } catch { /* ปิดไปแล้ว */ } resume(); };
-  const init = () => { if (!ac) make(); else if (stuck) renew(); else if (ac.state !== 'running') { resume(); check(); } };
-  const wake = back => { if (!ac || document.hidden) return; if (back && APPLE) stuck = true; resume(); if (!stuck) check(); };
+  // iPhone ปิดช่องเสียงทุกครั้งที่พับจอ ล็อกจอ หรือมีสายเข้า แล้วบอกว่ายังเล่นอยู่ทั้งที่นาฬิกาเสียงหยุดเดิน
+  // resume() อย่างเดียวไม่ช่วย และสร้าง AudioContext ใหม่ก็เงียบตามเพราะใช้ช่องเดียวกัน ต้อง suspend() ก่อนแล้วค่อย resume() ตอนผู้เล่นแตะจอ
+  // อ้างอิง: github.com/pixijs/sound/pull/423 (WebKit bug 263627)
+  const APPLE = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1, LOG = []; let broken = false, busy = false, again = false, seen = -1;
+  const log = m => { LOG.push(`${new Date().toTimeString().slice(0, 8)} ${m} [${ac ? `${ac.state} ${ac.currentTime.toFixed(1)}` : '-'}]`); if (LOG.length > 40) LOG.shift(); api.onlog?.(LOG); };
+  const nap = ms => new Promise(r => setTimeout(r, ms)), max = (p, ms) => Promise.race([Promise.resolve(p).then(() => true, e => { log('ERR ' + (e?.name || e)); return false; }), nap(ms).then(() => null)]);
+  const make = () => { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; try { ac = new C(); out = ac.createGain(); out.gain.value = on ? .8 : 0; out.connect(ac.destination); mus = ac.createGain(); mus.gain.value = .32; mus.connect(out); const a = ac; ac.onstatechange = () => { if (a !== ac) return; log('state'); if (!document.hidden && !busy && a.state !== 'running' && a.state !== 'closed') broken = true; }; if (mood) start(true); } catch { ac = null; } };
+  const alive = async () => { const a = ac, t = a.currentTime; for (let i = 0; i < 6; i++) { await nap(70); if (a.state === 'running' && a.currentTime > t) return true; } return false; };
+  // ต่อช่องเสียงใหม่: ลองได้สามรอบต่อการแตะหนึ่งครั้ง แล้วเช็กว่านาฬิกาเสียงเดินจริง
+  const reconnect = async () => { if (busy) { again = true; return; } busy = true; again = false; const a = ac; let ok = false;
+    for (let i = 0; i < 3 && !ok && !document.hidden; i++) { if (i || a.state !== 'interrupted') await max(a.suspend(), 900); if (document.hidden) break; await max(a.resume(), 900); ok = await alive(); log(ok ? 'ok' : 'retry'); }
+    if (!ok && !document.hidden) { vstop(); vsrc = null; an = null; make(); await max(ac.resume(), 900); ok = await alive(); log(ok ? 'new ok' : 'new fail'); if (a !== ac) { a.onstatechange = null; a.close?.().catch(() => {}); } }
+    broken = !ok; busy = false; seen = -1; if (again && broken) reconnect(); };
+  const init = () => { if (!ac) { make(); log('make'); } if (ac && (broken || ac.state !== 'running')) reconnect(); };
+  // เฝ้านาฬิกาเสียงทุกวินาที เพราะบางครั้ง iPhone ตัดเสียงโดยไม่แจ้งอะไรเลย
+  setInterval(() => { if (!ac || busy || document.hidden || ac.state !== 'running') { seen = -1; return; } if (ac.currentTime === seen) { if (!broken) log('stall'); broken = true; } seen = ac.currentTime; }, 1000);
   const tone = (freq, t, d, v, type = 'triangle', to, bus) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(bus || out); o.start(t); o.stop(t + d + .02); };
   // คอร์ดของแต่ละอารมณ์: [เบส, โน้ต...]
   const M = {
@@ -43,9 +50,14 @@ window.Snd = (() => {
     snap: () => { tone(1400, t, .04, .2, 'square', 500); tone(1100, t + .09, .04, .2, 'square', 400); }, wind: () => { for (let i = 0; i < 9; i++) tone(70, t + i * .09, .08, .4, 'sine', 50); }, scare: () => { tone(180, t, .6, .3, 'sawtooth', 900); tone(187, t, .6, .3, 'sawtooth', 960); },
     boom: () => { tone(90, t, .5, .35, 'sine', 38); for (let i = 0; i < 5; i++) tone(1500 + Math.random() * 1600, t + .08 + Math.random() * .3, .07, .025, 'triangle'); }, coin: () => { tone(988, t, .07, .13, 'square'); tone(1319, t + .06, .2, .12, 'square'); }, msg: () => { tone(880, t, .08, .13); tone(1175, t + .08, .16, .13); },
   }[n] || (() => {}))(); };
-  return { init, play, speak, vstop, preload, level, speaking: k => k > 0 && k === live, hasVoice: id => !!clip(id), get voice() { return vOn; }, set voice(v) { vOn = v; if (!v) vstop(); }, sleep: v => { if (!ac) return; if (v) { try { ac.suspend()?.catch?.(() => {}); } catch { /* ระบบหยุดให้แล้ว */ } } else wake(true); }, wake, tap: () => { if (ac && (stuck || ac.state !== 'running')) init(); }, get state() { return [ac?.state, stuck]; }, blip: w => { const p = V[w]; if (ac && on && p) tone(p * (1 + (Math.random() - .5) * .16), ac.currentTime + .002, .055, .1, w === 'R' || w === 'B' ? 'square' : 'triangle'); },
+  const api = { init, play, speak, vstop, preload, level, speaking: k => k > 0 && k === live, hasVoice: id => !!clip(id), get voice() { return vOn; }, set voice(v) { vOn = v; if (!v) vstop(); }, // iPhone หยุดเสียงให้เองตอนพับจอ เครื่องอื่นต้องสั่งหยุด
+    sleep: v => { if (!ac) return; log(v ? 'hide' : 'show'); if (APPLE) { if (!v) broken = true; } else if (v) ac.suspend().catch(() => {}); else ac.resume().catch(() => {}); }, tap: () => { if (ac && !document.hidden && (broken || ac.state !== 'running')) { if (!busy) log('tap'); reconnect(); } }, get state() { return [ac?.state, broken, busy]; }, LOG, blip: w => { const p = V[w]; if (ac && on && p) tone(p * (1 + (Math.random() - .5) * .16), ac.currentTime + .002, .055, .1, w === 'R' || w === 'B' ? 'square' : 'triangle'); },
     mood: m => { if (m === mood) return; mood = m; if (ac && m) start(); }, set on(v) { on = v; if (out) out.gain.value = v ? .8 : 0; if (!v) vstop(); }, get on() { return on; } };
+  return api;
 })();
 document.addEventListener('visibilitychange', () => { Snd.sleep(document.hidden); });
-addEventListener('pageshow', e => { if (e.persisted) Snd.sleep(false); }); addEventListener('focus', () => Snd.wake());
-for (const e of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(e, () => Snd.tap(), { capture: true, passive: true });
+addEventListener('pageshow', e => { if (e.persisted) Snd.sleep(false); });
+// ใช้เฉพาะตอนยกนิ้ว ถ้าเริ่มตอนนิ้วยังแตะอยู่ iPhone จะค้างคำสั่งไว้
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => Snd.tap(), { capture: true, passive: true });
+// เปิดด้วย ?snd=1 เพื่อดูบันทึกของระบบเสียงบนเครื่องจริง
+if (/[?&]snd=1/.test(location.search)) { const d = document.createElement('pre'); d.style.cssText = 'position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:99;margin:0;padding:6px 8px;max-width:78vw;font:11px/1.35 monospace;color:#9dff9d;background:rgba(0,0,0,.8);pointer-events:none;white-space:pre-wrap;border-radius:8px'; const w = l => { d.textContent = 'sound log\n' + l.slice(-16).join('\n'); }; Snd.onlog = w; w([navigator.userAgent.match(/OS [\d_]+|Android [\d.]+/)?.[0] || navigator.platform]); addEventListener('DOMContentLoaded', () => document.body.append(d)); }
