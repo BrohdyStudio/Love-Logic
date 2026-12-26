@@ -31,9 +31,9 @@ const save = () => { S.at = Date.now(); store.set('save', S); window.Acc?.touch(
 
 /* ---------- ภาษา ---------- */
 const LANGS = { th: 'ไทย', en: 'English', hi: 'हिन्दी', fil: 'Filipino' }, SPEED = { th: 27, en: 19, hi: 24, fil: 18 };
-const guess = () => { const l = (navigator.language || 'en').toLowerCase(); return l.startsWith('th') ? 'th' : l.startsWith('hi') ? 'hi' : /^(fil|tl)/.test(l) ? 'fil' : 'en'; };
+// เปิดครั้งแรกเป็นภาษาอังกฤษเสมอ ผู้เล่นเลือกเปลี่ยนเองได้ แล้วเกมจำไว้
 if (WEB) { const l = new URLSearchParams(location.search).get('lang'); if (LANGS[l]) { store.set('lang', l); history.replaceState(null, '', location.pathname); } }
-let LANG = LANGS[store.get('lang')] ? store.get('lang') : guess(); document.documentElement.lang = LANG;
+let LANG = LANGS[store.get('lang')] ? store.get('lang') : 'en'; document.documentElement.lang = LANG;
 const u = (k, ...a) => { const v = TR[LANG].ui[k]; return typeof v === 'function' ? v(...a) : v; }, nm = w => u('names')[w], t_ = p => p == null ? '' : typeof p === 'function' ? p() : typeof p === 'string' ? p : p[LANG] ?? p.th;
 const giftN = x => LANG === 'th' ? GIFTS[x].n : TR[LANG].gifts[x][0], giftX = (x, w) => LANG === 'th' ? GIFTS[x][w][2] : TR[LANG].gifts[x][1 + 'MVYSR'.indexOf(w)], textsOf = l => LANG === 'th' ? TEXTS[l] : TR[LANG].texts[l], H_ = k => HOWTO[LANG][k], endT = id => LANG === 'th' ? ENDINGS[id][1] : TR[LANG].ends[id][0], endH = id => LANG === 'th' ? ENDINGS[id][2] : TR[LANG].ends[id][1];
 
