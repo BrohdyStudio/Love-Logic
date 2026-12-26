@@ -1,0 +1,53 @@
+// ผลรสนิยมการจีบหลังจบเกม แก้ข้อความได้ที่นี่ที่เดียว
+// k = สายการจีบ [ชื่อ, คำอธิบาย, ข้อแนะนำ]   w = คนที่เข้ากันที่สุด (R ริคุ, X ทุกคน)
+// วิธีเลือกสายอยู่ในฟังก์ชัน taste() ใน game.js
+window.TASTE = {
+  th: { k: {
+    multi: ['นักจีบหลายเขตเวลา', 'คุณเชื่อว่าโลกนี้มีเที่ยงคืนพอสำหรับทุกคน คุณใจดีกับทุกคนเท่ากัน ปัญหาคือตอนนี้ทุกคนรู้แล้ว', 'ซื้อปฏิทิน หรือไม่ก็เก้าอี้เพิ่ม'],
+    cupid: ['กามเทพมือสมัครเล่น', 'คุณเห็นว่าสองคนนั้นเหมาะกัน แล้วยอมถอยออกมาเอง คุณไม่ได้แฟน แต่มีคนได้แฟนเพราะคุณ', 'ครั้งหน้าลองแนะนำตัวเองบ้าง'],
+    solo: ['โสดอย่างมีหลักการ', 'ทั้งซอยมีคนให้ชวนตั้งเยอะ คุณเลือกฟังประวัติศาสตร์ดินปืน คุณไม่ได้กลัวความรัก คุณแค่ไม่รีบ', 'งีบก่อนถึงศตวรรษที่สิบ'],
+    friend: ['เพื่อนที่โทรหาได้ตอนตีสาม', 'คุณไม่ได้จีบ คุณแค่อยู่ตรงนั้น หัวเราะถูกจังหวะ และไม่หายไปไหน บางคนตามหาสิ่งนี้มาทั้งชีวิต', 'ปิดม่านด้วย เธอเห็นหมด'],
+    chaos: ['สายพังอย่างมั่นใจ', 'คุณเลือกคำตอบที่ไม่มีใครเลือก แล้วยิ้ม คุณอ่านใจคนออก คุณแค่อยากรู้ว่าจะเกิดอะไรขึ้น', 'ใช้โพยของริคุบ้าง เขาเขียนให้คุณจริง ๆ'],
+    giver: ['สายเปย์ตัวจริง', 'มือของคุณพูดเก่งกว่าปาก บะหมี่หนึ่งถ้วยจากคุณ มีความหมายมากกว่าคำหวานสิบประโยค', 'ก้อนหินก็นับ และมันฟรี'],
+    logicOne: ['ตรรกะแปลก แต่รักเดียว', 'ไม่มีใครตามเหตุผลของคุณทัน แต่คุณใช้มันกับคนเดียวตลอด ใครเข้าใจคุณได้ จะไม่มีวันเบื่อ', 'ก่อนอธิบาย ลองถามก่อนว่าเขาหิวไหม'],
+    logicMany: ['นักวิจัยความรักภาคสนาม', 'คุณมีทฤษฎีเรื่องความรัก แล้วเอาไปทดสอบกับคนทั้งซอย ผลยังสรุปไม่ได้ แต่ข้อมูลสนุกมาก', 'ทฤษฎีต้องมีกลุ่มตัวอย่าง ความรักไม่ต้อง'],
+    sincereOne: ['จริงใจและใจเดียว', 'คุณพูดตรง ฟังเก่ง และเดินไปบ้านหลังเดิมทุกวัน คุณเป็นคนที่ปกติที่สุดในเกมนี้ ซึ่งแปลกมาก', 'เช็กด้วยว่าใครมีกุญแจบ้านคุณบ้าง'],
+    sincereMany: ['ใจดีกับทุกคน', 'คุณจริงใจกับทุกคน แล้วใช้เวลาตัดสินใจนานหน่อย คุณไม่ได้เจ้าชู้ คุณแค่อ่านเมนูครบทุกหน้า', 'ครัวปิดเที่ยงคืนวันที่ 31'] },
+    w: { M: 'คุณแพ้คนที่จำเรื่องของคุณได้ทุกอย่าง แม้แต่เรื่องที่คุณไม่เคยเล่า', V: 'คุณแพ้คนที่ตื่นเต้นกับเรื่องธรรมดา เหมือนเพิ่งเจอโลกครั้งแรก', Y: 'คุณแพ้คนที่ตั้งใจเกินร้อย แล้วเผลอหัวเราะออกมาเอง', S: 'คุณชอบคนที่แซวคุณทั้งวัน แต่อยู่ข้างคุณทุกครั้ง', R: 'คุณชอบคนที่มีเรื่องเล่า ถึงคุณจะหลับก่อนถึงตอนจบ', X: 'คุณชอบทุกคน และทุกคนชอบแพนเค้กของเมเบิล' } },
+  en: { k: {
+    multi: ['Multi-Time-Zone Flirt', 'You believe there are enough midnights for everyone. You were equally kind to all of them. The problem is that now they all know.', 'Buy a calendar. Or more chairs.'],
+    cupid: ['Amateur Cupid', 'You saw that two people were right for each other, and you stepped aside. You didn\'t find love. Someone else did, because of you.', 'Next time, try introducing yourself.'],
+    solo: ['Single on Principle', 'A whole street of people to invite, and you chose the history of gunpowder. You aren\'t afraid of love. You\'re just not in a hurry.', 'Take a nap before the tenth century.'],
+    friend: ['The 3 A.M. Friend', 'You weren\'t flirting. You just stayed, laughed at the right moments, and never disappeared. Some people look for that their whole lives.', 'Close your curtains. She can see everything.'],
+    chaos: ['Confidently Wrong', 'You picked the answer nobody picks, and you smiled. You can read people just fine. You only wanted to see what would happen.', 'Use Riku\'s cheat sheets. He wrote them for you.'],
+    giver: ['The Gift Giver', 'Your hands talk better than your mouth. One cup of noodles from you means more than ten sweet lines.', 'A rock counts, and it\'s free.'],
+    logicOne: ['Strange Logic, One Heart', 'Nobody can follow your reasoning, but you only ever used it on one person. Whoever understands you will never be bored.', 'Before you explain, ask if they\'re hungry.'],
+    logicMany: ['Romance Field Researcher', 'You have a theory about love, and you tested it on the whole street. The results are unclear. The data is very entertaining.', 'A theory needs a sample group. Love doesn\'t.'],
+    sincereOne: ['Sincere and Steady', 'You speak plainly, you listen, and you walk to the same house every day. You are the most normal person in this game, which is very strange.', 'Check who has the keys to your house.'],
+    sincereMany: ['Kind to Everyone', 'You were sincere with everyone, and you took your time deciding. You\'re not a player. You just read every page of the menu.', 'The kitchen closes at midnight on the 31st.'] },
+    w: { M: 'You fall for someone who remembers everything about you, even the things you never told them.', V: 'You fall for someone who gets excited about ordinary things, as if seeing the world for the first time.', Y: 'You fall for someone who tries far too hard, then laughs by accident.', S: 'You like someone who teases you all day and is on your side every time.', R: 'You like someone with a story to tell, even if you fall asleep before the end.', X: 'You like everyone, and everyone likes Mable\'s pancakes.' } },
+  hi: { k: {
+    multi: ['कई टाइम ज़ोन वाला आशिक़', 'आपको यक़ीन है कि दुनिया में सबके लिए काफ़ी आधी रातें हैं। आपने सबसे बराबर प्यार से बात की। दिक़्क़त ये है कि अब सबको पता चल गया है।', 'एक कैलेंडर ख़रीद लें। या कुछ और कुर्सियाँ।'],
+    cupid: ['नौसिखिया क्यूपिड', 'आपने देखा कि वो दोनों एक-दूसरे के लिए बने हैं, और ख़ुद पीछे हट गए। प्यार आपको नहीं मिला, पर किसी को आपकी वजह से मिला।', 'अगली बार अपना परिचय भी दे दें।'],
+    solo: ['उसूलों वाले सिंगल', 'पूरी गली में बुलाने को कितने लोग थे, और आपने बारूद का इतिहास चुना। आपको प्यार से डर नहीं लगता। बस कोई जल्दी नहीं है।', 'दसवीं सदी से पहले एक झपकी ले लें।'],
+    friend: ['रात तीन बजे वाला दोस्त', 'ये फ़्लर्टिंग नहीं थी। आप बस साथ रहे, सही वक़्त पर हँसे, और कहीं ग़ायब नहीं हुए। कुछ लोग पूरी ज़िंदगी यही ढूँढते हैं।', 'पर्दे बंद कर लें। उसे सब दिखता है।'],
+    chaos: ['पूरे भरोसे के साथ ग़लत', 'आपने वो जवाब चुना जो कोई नहीं चुनता, और मुस्कुरा दिए। लोगों को आप ठीक से समझते हैं। बस देखना था कि आगे क्या होगा।', 'रिकू की पर्चियाँ इस्तेमाल करें। उसने आपके लिए ही लिखी हैं।'],
+    giver: ['तोहफ़ों वाला दिल', 'आपके हाथ आपकी ज़बान से बेहतर बोलते हैं। आपका दिया एक कप नूडल्स दस मीठी बातों से ज़्यादा मायने रखता है।', 'पत्थर भी गिना जाता है, और वो मुफ़्त है।'],
+    logicOne: ['अजीब लॉजिक, एक ही दिल', 'आपका लॉजिक किसी को समझ नहीं आता, पर आपने उसे हमेशा एक ही इंसान पर आज़माया। जो आपको समझ लेगा, वो कभी बोर नहीं होगा।', 'समझाने से पहले पूछ लें कि भूख तो नहीं लगी।'],
+    logicMany: ['प्यार का फ़ील्ड रिसर्चर', 'प्यार के बारे में आपकी एक थ्योरी है, और आपने उसे पूरी गली पर आज़मा लिया। नतीजे साफ़ नहीं हैं, पर डेटा बहुत मज़ेदार है।', 'थ्योरी को सैंपल चाहिए। प्यार को नहीं।'],
+    sincereOne: ['सच्चा और एक ही का', 'आप सीधी बात करते हैं, ध्यान से सुनते हैं, और रोज़ उसी घर जाते हैं। इस गेम में सबसे नॉर्मल इंसान आप हैं, जो बहुत अजीब है।', 'देख लें कि आपके घर की चाबी किस-किस के पास है।'],
+    sincereMany: ['सबके लिए अच्छा दिल', 'आप सबके साथ सच्चे रहे, और फ़ैसला करने में थोड़ा वक़्त लिया। आप खिलाड़ी नहीं हैं। आपने बस मेन्यू का हर पन्ना पढ़ा।', '31 की आधी रात को रसोई बंद हो जाती है।'] },
+    w: { M: 'आपका दिल उस पर आता है जिसे आपकी हर बात याद रहे, वो भी जो आपने कभी बताई नहीं।', V: 'आपका दिल उस पर आता है जो आम चीज़ों पर ऐसे ख़ुश हो जैसे दुनिया पहली बार देखी हो।', Y: 'आपका दिल उस पर आता है जो हद से ज़्यादा कोशिश करे, और फिर ग़लती से हँस पड़े।', S: 'आपको वो पसंद है जो दिन भर आपको छेड़े, पर हर बार आपके साथ खड़ा रहे।', R: 'आपको वो पसंद है जिसके पास सुनाने को कहानी हो, चाहे आप अंत से पहले सो जाएँ।', X: 'आपको सब पसंद हैं, और सबको मेबल के पैनकेक पसंद हैं।' } },
+  fil: { k: {
+    multi: ['Manliligaw sa Lahat ng Time Zone', 'Naniniwala kang may sapat na hatinggabi para sa lahat. Pare-pareho ang bait mo sa kanila. Ang problema, alam na nilang lahat.', 'Bumili ng kalendaryo. O dagdag na upuan.'],
+    cupid: ['Baguhang Kupido', 'Nakita mong bagay ang dalawa, kaya ikaw na ang umatras. Hindi ka nagka-lovelife. Pero may iba na nagkaroon, dahil sa iyo.', 'Sa susunod, sarili mo naman ang ipakilala mo.'],
+    solo: ['Single Dahil sa Prinsipyo', 'Ang daming puwedeng yayain sa kalye, pero kasaysayan ng pulbura ang pinili mo. Hindi ka takot sa pag-ibig. Hindi ka lang nagmamadali.', 'Umidlip bago ang ikasampung siglo.'],
+    friend: ['Kaibigang Matatawagan ng Alas-Tres', 'Hindi ka nanligaw. Nandoon ka lang, tumawa sa tamang oras, at hindi nawala. May mga taong buong buhay hinahanap \'yan.', 'Isara ang kurtina. Kita niya lahat.'],
+    chaos: ['Mali Pero Confident', 'Pinili mo ang sagot na walang pumipili, tapos ngumiti ka. Marunong ka namang bumasa ng tao. Gusto mo lang makita ang mangyayari.', 'Gamitin ang kodigo ni Riku. Para sa iyo talaga \'yon.'],
+    giver: ['Dakilang Tagabigay', 'Mas magaling magsalita ang kamay mo kaysa sa bibig mo. Ang isang cup noodles mo, higit pa sa sampung matatamis na linya.', 'Kasama ang bato, at libre pa \'yon.'],
+    logicOne: ['Kakaibang Logic, Iisang Puso', 'Walang makasabay sa logic mo, pero sa iisang tao mo lang ito ginamit. Ang makakaintindi sa iyo, hindi kailanman mababagot.', 'Bago magpaliwanag, itanong muna kung gutom siya.'],
+    logicMany: ['Field Researcher ng Pag-ibig', 'May theory ka tungkol sa pag-ibig, at sinubukan mo sa buong kalye. Malabo ang resulta. Pero nakakaaliw ang data.', 'Kailangan ng theory ng sample group. Ang pag-ibig, hindi.'],
+    sincereOne: ['Tapat at Iisa Lang', 'Diretso kang magsalita, marunong kang makinig, at iisang bahay ang pinupuntahan mo araw-araw. Ikaw ang pinakanormal sa larong ito, na sobrang kakaiba.', 'Alamin kung sino ang may susi ng bahay mo.'],
+    sincereMany: ['Mabait sa Lahat', 'Tapat ka sa lahat, at natagalan ka lang magdesisyon. Hindi ka naglalaro. Binasa mo lang ang bawat pahina ng menu.', 'Sarado ang kusina sa hatinggabi ng 31.'] },
+    w: { M: 'Nahuhulog ka sa taong naaalala ang lahat tungkol sa iyo, pati ang hindi mo naikuwento.', V: 'Nahuhulog ka sa taong natutuwa sa mga ordinaryong bagay, na parang ngayon lang nakita ang mundo.', Y: 'Nahuhulog ka sa taong sobra kung magsikap, tapos biglang matatawa.', S: 'Gusto mo ang taong inaasar ka buong araw, pero laging kakampi mo.', R: 'Gusto mo ang taong may kuwento, kahit makatulog ka bago ang ending.', X: 'Gusto mo ang lahat, at gusto ng lahat ang pancakes ni Mable.' } },
+};
