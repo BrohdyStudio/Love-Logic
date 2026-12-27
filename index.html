@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://afqlftltxftumashibso.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Brohdy Love Logic</title>
-<meta name="description" content="เกมจีบในซอยบ้านโบลดี้ เลือกได้ 5 คน 17 ตอนจบ เล่นฟรีใน 4 ภาษา · A dating game with 5 routes and 17 endings. Free, in 4 languages.">
+<meta name="description" content="เกมจีบในซอยบ้านโบลดี้ เลือกได้ 5 คน 17 ตอนจบ เล่นฟรีใน 6 ภาษา · A dating game with 5 routes and 17 endings. Free, in 6 languages.">
 <link rel="canonical" href="https://brohdystudio.github.io/Love-Logic/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Brohdy Love Logic"><meta property="og:title" content="Brohdy Love Logic"><meta property="og:description" content="เกมจีบในซอยบ้านโบลดี้ เลือกได้ 5 คน 17 ตอนจบ เล่นฟรีใน 4 ภาษา · A dating game with 5 routes and 17 endings. Free, in 4 languages."><meta property="og:url" content="https://brohdystudio.github.io/Love-Logic/"><meta property="og:image" content="https://brohdystudio.github.io/Love-Logic/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://brohdystudio.github.io/Love-Logic/og/home.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Brohdy Love Logic"><meta property="og:title" content="Brohdy Love Logic"><meta property="og:description" content="เกมจีบในซอยบ้านโบลดี้ เลือกได้ 5 คน 17 ตอนจบ เล่นฟรีใน 6 ภาษา · A dating game with 5 routes and 17 endings. Free, in 6 languages."><meta property="og:url" content="https://brohdystudio.github.io/Love-Logic/"><meta property="og:image" content="https://brohdystudio.github.io/Love-Logic/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://brohdystudio.github.io/Love-Logic/og/home.jpg">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#2a1a2c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -20,6 +20,15 @@
 @font-face{font-family:Mitr;font-weight:700;src:url(fonts/baloo-2-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:Mali;font-weight:500;src:url(fonts/baloo-2-devanagari-500-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:Mali;font-weight:600;src:url(fonts/baloo-2-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Mitr;font-weight:500;src:url(fonts/zen-maru-ja-700.woff2) format("woff2");unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:Mitr;font-weight:700;src:url(fonts/mplus-rounded-ja-800.woff2) format("woff2");unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:Mali;font-weight:500;src:url(fonts/zen-maru-ja-500.woff2) format("woff2");unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:Mali;font-weight:600;src:url(fonts/zen-maru-ja-700.woff2) format("woff2");unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:Mitr;font-weight:500;src:url(fonts/jua-ko-400.woff2) format("woff2");unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
+@font-face{font-family:Mitr;font-weight:700;src:url(fonts/jua-ko-400.woff2) format("woff2");unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
+@font-face{font-family:Mali;font-weight:500;src:url(fonts/gowun-dodum-ko-400.woff2) format("woff2");unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
+@font-face{font-family:Mali;font-weight:600;src:url(fonts/gowun-dodum-ko-400.woff2) format("woff2");unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
+html[lang=ja] body{line-break:strict;word-break:auto-phrase}html[lang=ja] .logo{font-size:clamp(50px,min(9vw,16vh),108px)}@media(max-aspect-ratio:9/10){html[lang=ja] .logo{font-size:clamp(46px,15.4vw,108px)}}html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}#modal .sys{font-family:system-ui,-apple-system,sans-serif;font-weight:700}
 :root{--ink:#2a1a2c;--cream:#fff6ea;--pale:#f9d3dc;--pink:#e57f9c;--deep:#b8456a;--orange:#ff9a3c;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font:500 17px/1.6 Mali,"Noto Sans Thai",sans-serif;overscroll-behavior:none}
@@ -193,5 +202,5 @@ a.btn{font:500 16px/1.3 Mitr,'Baloo 2 Devanagari',sans-serif;color:inherit;text-
   <div id="modal" hidden></div>
   <div id="load"><span id="loadT">Waking up Brohdy</span><i><i id="loadB"></i></i></div>
 </div>
-<script src="web.js?v=16928781"></script><script src="sprites.js?v=e0c47616"></script><script src="story.js?v=01c64875"></script><script src="lang/th.js?v=beddd884"></script><script src="lang/en.js?v=a3a8aa17"></script><script src="lang/hi.js?v=c17602c5"></script><script src="lang/fil.js?v=b800271c"></script><script src="cards.js?v=05ee9ea5"></script><script src="taste.js?v=10e248fb"></script><script src="voice.js?v=d883077c"></script><script src="sound.js?v=0ab95dbb"></script><script src="howto.js?v=04bb7108"></script><script src="count.js?v=2c64309e"></script><script src="game.js?v=13e807b3"></script>
+<script src="web.js?v=16928781"></script><script src="sprites.js?v=e0c47616"></script><script src="story.js?v=01c64875"></script><script src="lang/th.js?v=beddd884"></script><script src="lang/en.js?v=a3a8aa17"></script><script src="lang/hi.js?v=c17602c5"></script><script src="lang/fil.js?v=b800271c"></script><script src="lang/ja.js?v=0c8670e1"></script><script src="lang/ko.js?v=00b1d6f2"></script><script src="cards.js?v=312bd194"></script><script src="taste.js?v=c965445d"></script><script src="voice.js?v=d883077c"></script><script src="sound.js?v=0ab95dbb"></script><script src="howto.js?v=328ee00c"></script><script src="count.js?v=2c64309e"></script><script src="game.js?v=8f1791c2"></script>
 </body></html>
